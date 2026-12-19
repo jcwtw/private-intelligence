@@ -1,0 +1,46 @@
+name: Result report
+description: Share what happened when you ran a model on a MediaTek NPU (successes and failures both help)
+labels: [result]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please keep to public tools and do not include anything under NDA.
+  - type: input
+    id: chip
+    attributes: {label: Chip, placeholder: "MT6991 (Dimensity 9400)"}
+    validations: {required: true}
+  - type: input
+    id: device
+    attributes: {label: Device and Android version}
+  - type: input
+    id: model
+    attributes: {label: Model and quantisation, placeholder: "Gemma 4 E2B, 4-bit"}
+    validations: {required: true}
+  - type: textarea
+    id: toolchain
+    attributes: {label: Toolchain and versions, description: "Packages, LiteRT-LM version, device NPU runtime version if known"}
+    validations: {required: true}
+  - type: textarea
+    id: flags
+    attributes: {label: Compile flags}
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: [Works, Partly works, Wrong output, Crash, Fell back to CPU or GPU, Did not compile]
+    validations: {required: true}
+  - type: textarea
+    id: speed
+    attributes: {label: Speed and conditions, description: "Prompt length, tokens out, prefill and decode tok/s"}
+  - type: textarea
+    id: notes
+    attributes: {label: Logs or anything odd}
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: You may list my GitHub handle on the thanks page
+        - label: I have not included NDA material or private data
+          required: true

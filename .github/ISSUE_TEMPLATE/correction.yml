@@ -1,0 +1,12 @@
+name: Correction
+description: Something on the site is wrong or out of date
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes: {label: Page}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What is wrong, and what is right}
+    validations: {required: true}

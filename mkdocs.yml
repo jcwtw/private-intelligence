@@ -1,0 +1,48 @@
+site_name: Private Intelligence
+site_description: AI that runs on your own device. Reproducible notes on running AI on pocket-sized NPUs, from LLMs to speech and vision, by jcwtw.
+site_url: https://jcwtw.github.io/private-intelligence/
+repo_url: https://github.com/jcwtw/private-intelligence
+repo_name: jcwtw/private-intelligence
+edit_uri: edit/main/docs/
+copyright: >-
+  Text CC BY 4.0, code Apache-2.0. An independent community project by jcwtw.
+  Not affiliated with or endorsed by MediaTek Inc. MediaTek, Dimensity, Genio,
+  NeuroPilot and related names belong to their owners.
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.action.edit
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Results:
+      - Performance benchmarks: benchmarks.md
+      - Compile flags: recipes/aot-flags.md
+  - Findings:
+      - Findings index: findings/index.md
+      - INT8 matmul fault in prefill: findings/int8-matmul-prefill-fault.md
+      - MDLA behaviours that bite: findings/mdla-behaviours.md
+  - Community:
+      - Join in: community/index.md
+      - Share a result: community/contribute.md
+      - Help wanted: community/wanted.md
+      - Thanks and prior art: community/thanks.md
+  - About: about.md
