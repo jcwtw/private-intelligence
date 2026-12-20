@@ -12,6 +12,28 @@ from Google's checkpoint.
 
 ## MT6989 (Dimensity 9300+)
 
+### Gemma 4 12B
+
+Google publishes no NPU build of the 12B for any phone chip. This one is ours: text, on the NPU,
+with no retraining of the model. It does not follow the defaults stated at the top of this page.
+
+| Mode | Prefill | Decode | Conditions |
+|---|---|---|---|
+| NPU | 55 | 3.4 | 4,096-token context.<br><small>2026-12-20</small> |
+| NPU with multi-token prediction | | 9.2 | Mean over 10 replies (7.1 to 12.9).<br><small>2026-12-20</small> |
+
+| Turn time | Seconds | Conditions |
+|---|---|---|
+| Fresh prompt | 49.9 | Mean of 8 multi-turn conversations.<br><small>2026-12-20</small> |
+| Repeated prompt prefix cached | 18.2 | Same conversations, identical replies.<br><small>2026-12-20</small> |
+
+**Accuracy against Google's model.** 96.9% token agreement with Google's QAT model as shipped, over 60
+multi-turn translation conversations (6,224 reply tokens), first reply token right on 60 of 60.
+
+The model loads in about 2 minutes and leaves more than 4 GB of the phone's memory free.
+
+Want this model, or another, on your device's NPU? [Work with us](work-with-us.md).
+
 ### Gemma 4 E4B
 
 | Backend | Prefill | Decode | Conditions |
@@ -57,6 +79,11 @@ ratio is not known yet.<br><small>2026-12-17</small>
   state. Compare rows only when the conditions match.
 - Small dates show when a result was recorded. Later toolchain versions may
   change the numbers.
+
+## Need a model on your device?
+
+We bring models to phone and edge NPUs where no ready-made build exists.
+[Work with us](work-with-us.md).
 
 ## Add yours
 

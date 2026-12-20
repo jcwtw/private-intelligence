@@ -1,0 +1,48 @@
+name: Service request
+description: Ask us to bring a model to your device's NPU, make it faster, or fix a build
+labels: [service]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for getting in touch. This issue is public: describe what you need, and leave out
+        anything confidential. If you'd like to continue privately, leave a way to reach you below.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need?
+      options:
+        - Bring a model to an NPU
+        - Make an NPU build faster
+        - Fix wrong or degraded output on an NPU
+        - Something else
+    validations: {required: true}
+  - type: input
+    id: chip
+    attributes: {label: Chip or device, placeholder: "MT6989 (Dimensity 9300+), Genio 720, ..."}
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes: {label: Model, placeholder: "Gemma 4 E4B, Qwen3 4B, your own model, ..."}
+    validations: {required: true}
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: "What should it do, and what speed, context length, memory or accuracy do you need?"
+    validations: {required: true}
+  - type: input
+    id: timeline
+    attributes: {label: Timeline, placeholder: "e.g. a demo in March"}
+  - type: input
+    id: contact
+    attributes:
+      label: How to reach you privately (optional)
+      description: "Public in this issue. Leave it blank to continue here."
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not included confidential, NDA or private data
+          required: true

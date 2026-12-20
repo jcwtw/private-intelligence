@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Ask a question or show what you built
-    url: https://github.com/jcwtw/private-intelligence/discussions
-    about: Q&A, Show and tell and Ideas live in Discussions.
+  - name: Work with us
+    url: https://jcwtw.github.io/private-intelligence/work-with-us/
+    about: What we offer, and how a service request works.

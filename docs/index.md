@@ -55,6 +55,10 @@ the ideas apply well beyond them.
 
     Faults and quirks met on the way, how to spot them and how to get around them.
 
+- **[Work with us](work-with-us.md)**
+
+    Need a model on your device's NPU? We build it and measure it.
+
 - **[Join in](community/index.md)**
 
     Share a result from your own device, answer an open question, or ask one.
