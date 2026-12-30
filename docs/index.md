@@ -7,8 +7,8 @@ you, and it works with no connection at all. Neural processing units (NPUs)
 make that practical: fast, frugal with the battery, and already in most new
 phones and many small boards.
 
-This site is about making it work, and making it work well. Each result says
-how it was measured, so you can reproduce it or tell me where yours differs.
+This site shows what works, and how well. Each result gives its main
+conditions, so you can tell me where yours differs.
 
 I'm [jcwtw](https://github.com/jcwtw), an AI enthusiast and a fan of what
 MediaTek has built. MediaTek NPUs are where the first measured results are, and
@@ -25,8 +25,8 @@ the ideas apply well beyond them.
 
 - **Making models fit**
 
-    Quantisation, sharding, cache sizes, compilers and the numerics that go
-    wrong on the way.
+    Which models fit which chips, at what context size and with how much
+    memory to spare.
 
 - **Speed, battery and heat**
 
@@ -35,7 +35,7 @@ the ideas apply well beyond them.
 
 - **Apps that keep your data private**
 
-    Assistants and tools that work in airplane mode, and how to build them.
+    Assistants and tools that work in airplane mode.
 
 </div>
 
@@ -46,14 +46,6 @@ the ideas apply well beyond them.
 - **[Performance benchmarks](benchmarks.md)**
 
     Measured speeds by chip and model, with the conditions for each.
-
-- **[Compile flags that work](recipes/aot-flags.md)**
-
-    The settings behind each result, with the gain from each flag.
-
-- **[Findings](findings/index.md)**
-
-    Faults and quirks met on the way, how to spot them and how to get around them.
 
 - **[Work with us](work-with-us.md)**
 

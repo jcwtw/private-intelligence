@@ -1,6 +1,6 @@
 # Private Intelligence
 
-AI that runs on your own device. Reproducible notes on running AI on
+AI that runs on your own device. Measured results for AI on
 pocket-sized NPUs, with the first measured results on MediaTek, by
 [jcwtw](https://github.com/jcwtw). Source for the site at
 https://jcwtw.github.io/private-intelligence/ (once published).

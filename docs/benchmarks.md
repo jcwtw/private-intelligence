@@ -2,13 +2,7 @@
 
 Measured speeds for real models on real devices, grouped by chip and then by
 model. Speeds are in tokens per second (tok/s). All figures are the author's
-own, each with its main conditions. The settings behind the numbers are on
-[Compile flags that work](recipes/aot-flags.md).
-
-Unless noted, models are 4-bit, compiled ahead of time with the public LiteRT
-2.4.0 packages and run through LiteRT-LM, with no vendor SDK. Where Google
-publishes no ready-made bundle for a model on a chip, the build is compiled
-from Google's checkpoint.
+own, each with its main conditions. Unless noted, models are 4-bit.
 
 ## MT6989 (Dimensity 9300+)
 
@@ -20,22 +14,21 @@ phone NPU, and here the whole model runs on one, loops included, with contexts o
 and more.
 
 The model can run its middle block 1 to 4 times per request ("loops"). This build is ours: 8-bit,
-text, with no retraining. It does not follow the defaults stated at the top of this page. Each cell
-gives 1 / 2 / 4 loops.
+text, with no retraining. Each cell gives 1 / 2 / 4 loops.
 
 | Context | Prefill | Decode |
 |---|---|---|
 | 16,384 tokens | 106 / 62 / 37 | 8.1 / 4.0 / 2.4 |
 | 4,096 tokens | | 10.9 / 6.0 / 3.8 |
 
-On a 16 GB phone, with 7.3 to 8.6 GB of memory taken once loaded. Decode uses lookup drafts.
+On a 16 GB phone, with 7.3 to 8.6 GB of memory taken once loaded.
 
 97.3 to 98.9% of next tokens match the full-precision model over a 16,000-token text. A 32,768-token
 context runs too and recalls 79 of 80 planted facts, the same as the full-precision model.
 
 Against the CPU: on a cool phone 4 CPU threads read at 36.6 / 25.4 / 15.4 and write at
-10.7 / 7.9 / 4.9 without drafts, so the NPU reads 2.4 to 2.9 times as fast and writes at 0.75 to 1.0
-times the speed. The CPU throttles: over 10 minutes of generation its decode falls by 24 to 30% as
+10.7 / 7.9 / 4.9, so the NPU reads 2.4 to 2.9 times as fast and writes at 0.75 to 1.0 times the
+speed. The CPU throttles: over 10 minutes of generation its decode falls by 24 to 30% as
 the context grows and the phone warms. The NPU's reading speed did not change over runs of up to
 7 minutes.
 
@@ -45,7 +38,7 @@ the context grows and the phone warms. The NPU's reading speed did not change ov
 no build of it for a phone NPU. Here it runs on a 16 GB phone's NPU with no retraining, at contexts
 up to 32,768 tokens, and agrees with Google's model on 97.0% of tokens.
 
-This build is ours and takes text. It does not follow the defaults stated at the top of this page.
+This build is ours and takes text.
 
 | Context | Prefill | Decode | With multi-token prediction | Memory left free |
 |---|---|---|---|---|
@@ -69,20 +62,16 @@ output quality check passed.
 |---|---|---|---|
 | NPU, 16,384-token cache | 187 | 9.6 | 20.5 |
 
-Built from Google's E4B QAT checkpoint.
-
 ### Gemma 4 E2B { #gemma-4-e2b }
 
-**Why it matters.** On this chip a build with chunked prefill can get any prompt over 128 tokens,
-or any second turn, wrong ([the matmul fault](findings/int8-matmul-prefill-fault.md)). This build
-has the fix: long multi-turn prompts come out right and are read at 1,613 tok/s.
+**Why it matters.** E2B is the smallest Gemma 4, the one for the quickest replies. On this NPU it
+reads long prompts at 1,613 tok/s and starts answering in 1.7 s.
 
 | Mode | Prefill | Decode | First token |
 |---|---|---|---|
 | NPU | 1,613 | 21.7 | 1.7 s |
 
-Measured on long prompts. The gain from each compile flag is on
-[Compile flags that work](recipes/aot-flags.md).
+Measured on long prompts.
 
 ## MT8189 (Genio 720 board)
 
@@ -103,8 +92,8 @@ and the GPU at 6.4 to 6.6 on the same prompt.
 
 - **Prefill** is how fast the model reads your prompt. **Decode** is how fast
   it writes the reply. **First token** is the wait before the reply starts.
-- Speeds depend on prompt length, cache size, compile flags and the device's
-  state. Compare rows only when the conditions match.
+- Speeds depend on prompt length, context size and the device's state. Compare
+  rows only when the conditions match.
 - Later toolchain versions may change the numbers.
 
 ## Need a model on your device?
