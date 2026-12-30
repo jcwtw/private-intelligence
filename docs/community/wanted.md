@@ -2,7 +2,7 @@
 
 Open questions on other sites where someone with the right experience could
 make a difference. These belong to other people, so please go to the thread
-and answer there. Last checked 2026-12-19.
+and answer there.
 
 | Where | Question | Chip |
 |---|---|---|

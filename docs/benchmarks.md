@@ -2,8 +2,8 @@
 
 Measured speeds for real models on real devices, grouped by chip and then by
 model. Speeds are in tokens per second (tok/s). All figures are the author's
-own, and the conditions are given so you can reproduce them. The settings
-behind the numbers are on [Compile flags that work](recipes/aot-flags.md).
+own, each with its main conditions. The settings behind the numbers are on
+[Compile flags that work](recipes/aot-flags.md).
 
 Unless noted, models are 4-bit, compiled ahead of time with the public LiteRT
 2.4.0 packages and run through LiteRT-LM, with no vendor SDK. Where Google
@@ -12,64 +12,92 @@ from Google's checkpoint.
 
 ## MT6989 (Dimensity 9300+)
 
-### Gemma 4 12B
+### NVIDIA Nemotron Labs Dory 2.0 4B { #dory-2-0-4b }
 
-Google publishes no NPU build of the 12B for any phone chip. This one is ours: text, on the NPU,
-with no retraining of the model. It does not follow the defaults stated at the top of this page.
+**Why it matters.** A 4-billion-parameter model that NVIDIA reports at 93.4 on AIME 2026 with 4
+loops, where Google's card gives Gemma 4 12B 77.5. Its looped design is not the usual shape for a
+phone NPU, and here the whole model runs on one, loops included, with contexts of 16,384 tokens
+and more.
 
-| Mode | Prefill | Decode | Conditions |
-|---|---|---|---|
-| NPU | 55 | 3.4 | 4,096-token context.<br><small>2026-12-20</small> |
-| NPU with multi-token prediction | | 9.2 | Mean over 10 replies (7.1 to 12.9).<br><small>2026-12-20</small> |
+The model can run its middle block 1 to 4 times per request ("loops"). This build is ours: 8-bit,
+text, with no retraining. It does not follow the defaults stated at the top of this page. Each cell
+gives 1 / 2 / 4 loops.
 
-| Turn time | Seconds | Conditions |
+| Context | Prefill | Decode |
 |---|---|---|
-| Fresh prompt | 49.9 | Mean of 8 multi-turn conversations.<br><small>2026-12-20</small> |
-| Repeated prompt prefix cached | 18.2 | Same conversations, identical replies.<br><small>2026-12-20</small> |
+| 16,384 tokens | 106 / 62 / 37 | 8.1 / 4.0 / 2.4 |
+| 4,096 tokens | | 10.9 / 6.0 / 3.8 |
 
-**Accuracy against Google's model.** 96.9% token agreement with Google's QAT model as shipped, over 60
-multi-turn translation conversations (6,224 reply tokens), first reply token right on 60 of 60.
+On a 16 GB phone, with 7.3 to 8.6 GB of memory taken once loaded. Decode uses lookup drafts.
 
-The model loads in about 2 minutes and leaves more than 4 GB of the phone's memory free.
+97.3 to 98.9% of next tokens match the full-precision model over a 16,000-token text. A 32,768-token
+context runs too and recalls 79 of 80 planted facts, the same as the full-precision model.
 
-Want this model, or another, on your device's NPU? [Work with us](work-with-us.md).
+Against the CPU: on a cool phone 4 CPU threads read at 36.6 / 25.4 / 15.4 and write at
+10.7 / 7.9 / 4.9 without drafts, so the NPU reads 2.4 to 2.9 times as fast and writes at 0.75 to 1.0
+times the speed. The CPU throttles: over 10 minutes of generation its decode falls by 24 to 30% as
+the context grows and the phone warms. The NPU's reading speed did not change over runs of up to
+7 minutes.
 
-### Gemma 4 E4B
+### Gemma 4 12B { #gemma-4-12b }
 
-| Backend | Prefill | Decode | Conditions |
-|---|---|---|---|
-| NPU, three shards, 16,384-token cache | 187 | 9.6 | Google's E4B QAT checkpoint. Smoke prompts and a 1,902-token prompt.<br><small>2026-12-10</small> |
-| NPU with multi-token prediction | | 20.5 | 2.1 times plain decode, with the output quality check passed.<br><small>2026-12-10</small> |
+**Why it matters.** Google presents the 12B as a model for laptops with a 16 GB GPU and publishes
+no build of it for a phone NPU. Here it runs on a 16 GB phone's NPU with no retraining, at contexts
+up to 32,768 tokens, and agrees with Google's model on 97.0% of tokens.
 
-Checking four draft tokens at once costs 1.095 times a single-token decode, so
-multi-token prediction pays off well on this chip.
+This build is ours and takes text. It does not follow the defaults stated at the top of this page.
 
-### Gemma 4 E2B
-
-| Backend | Prefill | Decode | First token | Conditions |
+| Context | Prefill | Decode | With multi-token prediction | Memory left free |
 |---|---|---|---|---|
-| NPU, with the [matmul fix](findings/int8-matmul-prefill-fault.md) | 1,613 | 21.7 | 1.7 s | 40 labelled turns with long prompts; median turn 4.78 s.<br><small>2026-12-06</small> |
-| NPU, all four flag groups | 348 | 22.0 | | 20-token prompt, 64 tokens out.<br><small>2026-11-25</small> |
-| NPU, three tuning flags | 234 | 22.6 | | Same prompt.<br><small>2026-11-25</small> |
-| NPU, wrapper defaults | 163 | 16.8 | | Same prompt; the output head runs on the CPU.<br><small>2026-11-25</small> |
+| 4,096 tokens | 103 | 2.9 | 12.6 | 3.3 to 3.5 GB |
+| 8,192 tokens | 86 | 2.5 | 11.3 | 3.4 GB |
+| 32,768 tokens | 54 | 1.7 | 7.8 | 2.4 GB |
+
+On a 16 GB phone. Multi-token prediction is measured on translation replies; less predictable text
+gains less.
+
+The agreement is with Google's QAT model as shipped, and it holds at all three context sizes.
+Caching a repeated prompt prefix cut a turn from 49.9 s to 18.2 s, with identical replies.
+
+### Gemma 4 E4B { #gemma-4-e4b }
+
+**Why it matters.** Google's benchmark page lists E4B on CPU and GPU only. On this NPU it runs with
+a 16,384-token cache, and multi-token prediction lifts decode 2.1 times, to 20.5 tok/s, with the
+output quality check passed.
+
+| Mode | Prefill | Decode | With multi-token prediction |
+|---|---|---|---|
+| NPU, 16,384-token cache | 187 | 9.6 | 20.5 |
+
+Built from Google's E4B QAT checkpoint.
+
+### Gemma 4 E2B { #gemma-4-e2b }
+
+**Why it matters.** On this chip a build with chunked prefill can get any prompt over 128 tokens,
+or any second turn, wrong ([the matmul fault](findings/int8-matmul-prefill-fault.md)). This build
+has the fix: long multi-turn prompts come out right and are read at 1,613 tok/s.
+
+| Mode | Prefill | Decode | First token |
+|---|---|---|---|
+| NPU | 1,613 | 21.7 | 1.7 s |
+
+Measured on long prompts. The gain from each compile flag is on
+[Compile flags that work](recipes/aot-flags.md).
 
 ## MT8189 (Genio 720 board)
 
-### Gemma 4 E2B
+### Gemma 4 E2B { #mt8189-gemma-4-e2b }
 
-| Backend | Prefill | Decode | First token | Conditions |
-|---|---|---|---|---|
-| NPU (MDLA 5.3) | 71 | 12.4 | 0.43 s | 25-token prompt, 256 tokens out, warm runs. Engine start 3.4 to 5.2 s.<br><small>2026-12-17</small> |
-| CPU | 15 to 22 | 10.1 to 11.1 | 1.2 to 1.8 s | Same prompt. Google's bundle, 3 warm runs. Engine start 11 to 13 s.<br><small>2026-12-17</small> |
-| GPU | 29 to 37 | 6.4 to 6.6 | 0.84 to 1.0 s | Same prompt and bundle. Engine start 11 to 13 s.<br><small>2026-12-17</small> |
+**Why it matters.** The Genio 720 is a chip for boards and edge devices, not a phone flagship, and
+its NPU still gives the quickest replies of the three backends: first token in 0.43 s against 1.2 to
+1.8 s on the CPU, and prefill 3 to 5 times the CPU's.
 
-On this board the NPU decodes fastest of the three backends.
+| Mode | Prefill | Decode | First token |
+|---|---|---|---|
+| NPU (MDLA 5.3) | 71 | 12.4 | 0.43 s |
 
-Multi-token prediction timing, on a five-layer cut of the model: checking four
-draft tokens costs 1.92 times a single-token decode (40.5 ms against 20.8 to
-21.4 ms), and eight rows take 75.8 to 79.5 ms. The draft model runs in 7.6 ms a
-step on the CPU. The cut over-weights the output head, so the full model's
-ratio is not known yet.<br><small>2026-12-17</small>
+25-token prompt, 256 tokens out. The NPU also decodes fastest: the CPU decodes at 10.1 to 11.1
+and the GPU at 6.4 to 6.6 on the same prompt.
 
 ## Reading these numbers
 
@@ -77,8 +105,7 @@ ratio is not known yet.<br><small>2026-12-17</small>
   it writes the reply. **First token** is the wait before the reply starts.
 - Speeds depend on prompt length, cache size, compile flags and the device's
   state. Compare rows only when the conditions match.
-- Small dates show when a result was recorded. Later toolchain versions may
-  change the numbers.
+- Later toolchain versions may change the numbers.
 
 ## Need a model on your device?
 
@@ -88,5 +115,4 @@ We bring models to phone and edge NPUs where no ready-made build exists.
 ## Add yours
 
 Measured something on a MediaTek NPU or any other? [Share a result](community/contribute.md)
-and it can be added here, with your name if you wish. A date is welcome but not
-required.
+and it can be added here, with your name if you wish.
