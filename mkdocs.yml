@@ -44,8 +44,8 @@ nav:
           - Gemma 4 12B: /private-intelligence/benchmarks/#gemma-4-12b
           - Gemma 4 E4B: /private-intelligence/benchmarks/#gemma-4-e4b
           - Gemma 4 E2B: /private-intelligence/benchmarks/#gemma-4-e2b
-      - MT8189 (Genio 720 board):
-          - Gemma 4 E2B: /private-intelligence/benchmarks/#mt8189-gemma-4-e2b
+      - MT8391 (Genio 720 board):
+          - Gemma 4 E2B: /private-intelligence/benchmarks/#mt8391-gemma-4-e2b
   - Community:
       - Join in: community/index.md
       - Share a result: community/contribute.md

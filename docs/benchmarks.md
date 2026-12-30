@@ -4,7 +4,7 @@ Measured speeds for real models on real devices, grouped by chip and then by
 model. Speeds are in tokens per second (tok/s). All figures are the author's
 own, each with its main conditions. Unless noted, models are 4-bit.
 
-## MT6989 (Dimensity 9300+)
+## MT6989 (Dimensity 9300+, likely a.k.a. MT8893) { #mt6989-dimensity-9300 }
 
 ### NVIDIA Nemotron Labs Dory 2.0 4B { #dory-2-0-4b }
 
@@ -73,9 +73,9 @@ reads long prompts at 1,613 tok/s and starts answering in 1.7 s.
 
 Measured on long prompts.
 
-## MT8189 (Genio 720 board)
+## MT8391 (Genio 720 board)
 
-### Gemma 4 E2B { #mt8189-gemma-4-e2b }
+### Gemma 4 E2B { #mt8391-gemma-4-e2b }
 
 **Why it matters.** The Genio 720 is a chip for boards and edge devices, not a phone flagship, and
 its NPU still gives the quickest replies of the three backends: first token in 0.43 s against 1.2 to
